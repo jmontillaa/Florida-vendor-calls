@@ -1,0 +1,27 @@
+{
+  "name": "florida-vendor-call-board",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/ensure-data.mjs && next dev --hostname 127.0.0.1 --port 43123",
+    "build": "node scripts/refresh-events.mjs --if-stale && next build && node scripts/migrate.mjs && node scripts/seed-listings.mjs",
+    "start": "next start --hostname 0.0.0.0 --port ${PORT:-3000}",
+    "refresh": "node scripts/refresh-events.mjs",
+    "seed": "node scripts/seed-listings.mjs",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "next": "^15.5.9",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.2",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}
